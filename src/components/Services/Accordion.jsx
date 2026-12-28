@@ -1,63 +1,44 @@
-import {useState, useRef} from 'react';
+import { useId, useState } from 'react';
 import classes from './Services.module.css';
-import Chevron from './Chevron';
-import {useTrail, animated} from 'react-spring';
 
-function Accordion(props) {
-  const [setActive, setActiveState] = useState('');
-  const [setHeight, setHeightState] = useState('0px');
-  const [setRotate, setRotateState] = useState(classes.accordion_icon);
+const Accordion = ({ title, images }) => {
   const [open, setOpen] = useState(false);
-  const config = {mass: 5, tension: 2000, friction: 200};
-  const trail = useTrail(props.images.length, {
-    config,
-    from: {opacity: 0, x: 20},
-    to: {opacity: open ? 1 : 0, x: open ? 20 : 10},
-  });
-  const content = useRef(null);
+  // Photos are only downloaded once a section has been opened
+  const [opened, setOpened] = useState(false);
+  const id = useId();
 
-  function toggleAccordion() {
-    setActiveState(setActive === '' ? classes.active : '');
-    setHeightState(
-      setActive === classes.active ? '0px' : `${content.current.scrollHeight}px`
-    );
-    setRotateState(
-      setActive === classes.active
-        ? classes.accordion_icon
-        : classes.accordion_icon + ' ' + classes.rotate
-    );
-    setOpen(setActive === classes.active ? false : true);
-  }
+  const toggle = () => {
+    setOpen(!open);
+    setOpened(true);
+  };
+
   return (
-    <div className={classes.accordion_section}>
+    <div>
       <button
-        className={classes.accordion + ' ' + setActive}
-        onClick={toggleAccordion}
+        type="button"
+        className={`${classes.accordion} ${open ? classes.active : ''}`}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={toggle}
       >
-        <p className={classes.accordion_title}>{props.title}</p>
-        <Chevron className={`${setRotate}`} width={10} fill={'#777'} />
+        <span className={classes.accordion_title}>{title}</span>
+        <i className={`fas fa-chevron-right ${classes.accordion_icon} ${open ? classes.rotate : ''}`} />
       </button>
-
-      <div
-        ref={content}
-        style={{maxHeight: `${setHeight}`}}
-        className={classes.accordion_content}
-      >
-        {trail.map(({x, ...otherprops}, i) => (
-          <animated.div
-            className={classes.img_list_container}
-            key={props.images[i]}
-            style={{
-              ...otherprops,
-              transform: x.interpolate((x) => `${x}px,0,0)`),
-            }}
-          >
-            <img className={classes.content} src={props.images[i]} alt='' />
-          </animated.div>
-        ))}
+      <div id={id} className={`${classes.accordion_panel} ${open ? classes.open : ''}`}>
+        <div className={classes.accordion_clip}>
+          {opened && (
+            <div className={classes.accordion_content}>
+              {images.map((src) => (
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                  <img className={classes.content} src={src} alt={title} />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
-}
+};
 
 export default Accordion;

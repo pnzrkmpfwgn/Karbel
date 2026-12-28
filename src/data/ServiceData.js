@@ -10,8 +10,8 @@ export const ServiceData = [
       './assets/services/14_ç.jpeg',
       './assets/services/15_ç.jpeg',
     ],
-    title: 'Çelik Konstriksiyon',
-    key: 'Çelik Konstriksiyon',
+    title: 'Çelik Konstrüksiyon',
+    key: 'Çelik Konstrüksiyon',
   },
   {
     images: [
@@ -33,7 +33,7 @@ export const ServiceData = [
       './assets/services/5_d.jpeg',
     ],
     title:
-      'İstediğiniz Ölüçlerde ve Özelliklerde Anahtar Teslim, Depo Dükkan Kapalı Alan İmalatları',
+      'İstediğiniz Ölçülerde ve Özelliklerde Anahtar Teslim, Depo Dükkan Kapalı Alan İmalatları',
     key: 'Depo Dükkan Kapalı Alan İmalatı',
   },
   {
@@ -105,7 +105,7 @@ export const ServiceData = [
       './assets/services/4_h.jpg',
       './assets/services/5_h.jpg',
     ],
-    title: 'Homojenizatör - Helezon - Sarsak Elek & Elavatör',
-    key: 'Homojenizatör - Helezon - Sarsak Elek & Elavatör',
+    title: 'Homojenizatör - Helezon - Sarsak Elek & Elevatör',
+    key: 'Homojenizatör - Helezon - Sarsak Elek & Elevatör',
   },
 ];

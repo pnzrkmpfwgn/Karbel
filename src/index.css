@@ -1,4 +1,18 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Fira Sans', sans-serif;
+}
 body {
   overflow-x: hidden;
-  list-style-type: none;
+  background-color: rgb(215, 220, 224);
 }

@@ -1,21 +1,9 @@
+import Reveal from '../Reveal/Reveal';
 import classes from './WhyUs.module.css';
-import useOnScreen from '../../utils/useOnScreen';
-import {useSpring,config,animated} from 'react-spring';
 
 
 const WhyUs = () =>{
-    const [ref,visible] = useOnScreen({rootMargin:'-100px'});
-    const animation=useSpring({
-        from:{opacity:0.001,transform:'translate3d(0,50px,0)'},
-        to:async(next)=>{
-            if(visible){
-                await next({opacity:1,transform:'translate3d(0,0px,0)'});
-            }
-        },
-        config:config.gentle
-    
-    })
-    return <animated.div style={animation} ref={ref} className={classes.why_us} >
+    return <Reveal className={classes.why_us}>
     <h3 title="Neden Karbel?" id="neden_karbel?" className={classes.heading}> Neden Karbel ? </h3>
     
     <hr/>
@@ -56,7 +44,7 @@ const WhyUs = () =>{
     <p>Çevremize saygıdan kaçınmıyoruz.</p>
     </div>
 </div>
-    </animated.div>
+    </Reveal>
 }
 
 export default WhyUs;

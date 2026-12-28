@@ -1,46 +1,55 @@
-import {StyledMenu} from './Menu.styled';
-import {bool} from 'prop-types';
+import { useEffect, useRef, useState } from 'react';
+import classes from './Menu.module.css';
+import { navLinks } from '../../../data/navLinks';
+import { socialLinks } from '../../../data/socialLinks';
 
-const Menu = ({open, setOpen}) => {
+const Menu = () => {
+  const [open, setOpen] = useState(false);
+  const node = useRef(null);
+
+  // Close on a tap outside the menu or on Escape
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e) => !node.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
   return (
-    <StyledMenu open={open}>
-      {' '}
-      <div  onClick={()=>setOpen(!open)}>
-        <a className="link" title="Hakkımızda Linki" id="Hakkımızda_linki_menu" href="#Hakkımızda"> Hakkımızda </a>
-      </div>
-      
-      <div  onClick={()=>setOpen(!open)}>
-      <a className="link" title="Neden Karbel Linki" id="neden_karbel_linki_menu"  href="#Neden Karbel?"> Neden Karbel? </a>
-      </div>
-
-       <div  onClick={()=>setOpen(!open)}>
-       <a className="link" title="Hizmetlerimiz Linki" id="hizmetlerimiz_linki_menu" href="#Hizmetlerimiz"> Hizmetlerimiz </a>
-      </div>
-
-      <div  onClick={()=>setOpen(!open)}>
-      <a className="link" title="Referanslarımız Linki" id="referanslarımız_linki_menu" href="#Referanslarımız"> Referanslarımız </a>
-      </div>
-
-      <div  onClick={()=>setOpen(!open)}>
-      <a className="link" title="Tedarikçilerimiz Linki" id="Tedarikçilerimiz_linki_menu" href="#Tedarikçilerimiz"> Tedarikçilerimiz </a>
-      </div>
-
-      <div  onClick={()=>setOpen(!open)}>
-      <a className="link" title="İletişim Linki" id="iletişim_linki_menu" href="#İletişim"> İletişim </a>
-      </div>
-
-      <div>
-      <a href="https://twitter.com/KarbelC" title="Twitter Sayfası" id="twitter_sayfası_menu" ><i className={"fab fa-twitter-square fa-lg social_link"} ></i> </a>
-      <a href="https://www.facebook.com/Karbel-%C3%87elik-107643741432544" title="Facebook Sayfası" id="facebook_sayfası_menu" ><i className={"fab fa-facebook-square fa-lg social_link"} ></i> </a>
-      <a href="https://www.linkedin.com/in/fikret-yi%C4%9Fit-24518a20a/" title="Linkedin Sayfası" id="linkedin_sayfası_menu" ><i className={"fab fa-linkedin fa-lg social_link"} ></i> </a>
-      </div>
-      
-    </StyledMenu>
+    <div ref={node} className={classes.bar}>
+      <button
+        type="button"
+        className={`${classes.burger} ${open ? classes.burger_open : ''}`}
+        aria-label="Menü"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <img className={classes.logo} title="Karbel Çelik" id="logo" src="/assets/Logo.png" alt="Karbel Çelik" />
+      <nav className={`${classes.menu} ${open ? classes.menu_open : ''}`}>
+        {navLinks.map((name) => (
+          <a key={name} className={classes.link} href={`#${name}`} onClick={() => setOpen(false)}>
+            {name}
+          </a>
+        ))}
+        <div className={classes.social}>
+          {socialLinks.map(({ name, icon, url }) => (
+            <a key={name} href={url} title={name} aria-label={name} target="_blank" rel="noopener noreferrer">
+              <i className={`fab ${icon} fa-2x`} />
+            </a>
+          ))}
+        </div>
+      </nav>
+    </div>
   );
 };
-
-Menu.propTypes={
-  open:bool.isRequired,
-}
 
 export default Menu;
