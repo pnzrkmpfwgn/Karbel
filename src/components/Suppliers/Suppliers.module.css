@@ -26,23 +26,9 @@
   justify-content: center;
 }
 .image {
+  max-width: 90%;
+  height: auto;
   -webkit-filter: drop-shadow(5px 5px 5px #222);
   filter: drop-shadow(5px 5px 5px #222);
 }
 
-@media only screen and (max-width: 768px) and (min-width: 425px) {
-  .image_container {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-  .image {
-    height: 400px;
-  }
-}
-
-@media screen and (max-width: 425px) {
-  .image {
-    height: 200px;
-  }
-}

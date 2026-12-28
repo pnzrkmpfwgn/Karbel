@@ -1,6 +1,7 @@
 .Landing {
   text-align: center;
   width: 70%;
+  animation: slide-in 0.8s 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 .Landing h1 {
   font-weight: bold;
@@ -8,10 +9,16 @@
   font-size: 48px;
   color: rgb(30, 34, 83);
   margin-right: 15px;
-  letter-spacing: 3;
-}
+  }
 @media only screen and (max-width: 768px) {
   .Landing h1 {
     font-size: 30px;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
   }
 }

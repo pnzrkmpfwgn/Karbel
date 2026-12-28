@@ -1,26 +1,11 @@
+import Reveal from '../Reveal/Reveal';
 import classes from './Services.module.css';
 import {ServiceData} from '../../data/ServiceData';
-import useOnScreen from '../../utils/useOnScreen';
-import {useSpring, config, animated} from 'react-spring';
 import Accordion from './Accordion';
 
 const Services = () => {
-  const [ref, visible] = useOnScreen({rootMargin: '-100px'});
-  const animation = useSpring({
-    from: {opacity: 0.001, transform: 'translate3d(0,50px,0)'},
-    to: async (next) => {
-      if (visible) {
-        await next({opacity: 1, transform: 'translate3d(0,0px,0)'});
-      }
-    },
-    config: config.gentle,
-  });
   return (
-    <animated.div
-      ref={ref}
-      style={animation}
-      className={classes.services_container}
-    >
+    <Reveal className={classes.services_container}>
       <h3
         title='Hizmetlerimiz Ana Başlığı'
         id='hizmetlerimiz_ana_başlığı'
@@ -36,14 +21,14 @@ const Services = () => {
       <hr />
       <p className={classes.info}>
         {' '}
-        Karbel Çelik, sandavic panel, çatı çelik konstriksiyonları, makina
+        Karbel Çelik, sandviç panel, çatı çelik konstrüksiyonları, makina
         imalatı, platform imalatı, helezon, sarsak elek, konveyör imalatı gibi
         daha bir çok hizmet vermektedir.{' '}
       </p>
       {ServiceData.map((i) => (
         <Accordion key={i.key} title={i.title} images={i.images} />
       ))}
-    </animated.div>
+    </Reveal>
   );
 };
 export default Services;

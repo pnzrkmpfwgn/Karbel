@@ -31,73 +31,51 @@
 }
 
 .map {
-  margin-top:50px;
-}
-
-.link_button{
-  position: relative;
-  display: inline-flex;
-  width: 180px;
-  height: 55px;
-  margin: 30px 15px;
-  padding:10px;
-  perspective: 1000px;
-  font-weight: bold;
-}
-.link_button a{
-  font-size: 19px;
-  letter-spacing: 1px;
-  transform-style: preserve-3d;
-  transform: translateZ(-25px);
-  transition: transform .25s;
-  font-family: 'Montserrat', sans-serif;
-  
-}
-.link_button a:before,
-.link_button a:after{
-  position: absolute;
-  content: "Konum";
-  height: 55px;
-  width: 180px;
-  
+  margin-top: 50px;
+  width: 600px;
+  max-width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  border: 5px solid black;
-  box-sizing: border-box;
-  border-radius: 5px;
 }
-.link_button a:before{
-  color: #fff;
-  background: rgb(15, 71, 162);
-  transform: rotateY(0deg) translateZ(25px);
-}
-.link_button a:after{
-  color: #000;
-  transform: rotateX(90deg) translateZ(25px);
-}
-.link_button a:hover{
-  transform: translateZ(-25px) rotateX(-90deg);
-}
-
-.button_container{
+.map iframe {
   width: 100%;
-  display: flex;
-  justify-content: center;
+  height: 450px;
+  border: 0;
+}
+.link_button {
+  margin: 30px 15px;
+  width: 180px;
+  padding: 14px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: white;
+  background: rgb(15, 71, 162);
+  border: 5px solid black;
+  border-radius: 5px;
+  transition: background-color 0.25s, color 0.25s;
+}
+.link_button:hover {
+  background: white;
+  color: black;
 }
 
 @media only screen and (max-width: 768px) {
   .contact_container {
-    display: flex;
     flex-direction: column;
-    width: 80vw; 
+    align-items: center;
+    margin-left: 0;
+    padding: 0 16px;
   }
-  .contact_info_container{
-    width: 90%;
+  .contact_info_container {
+    width: 100%;
   }
-  .contact_info_container p,.contact_container h3, .contact_container span{
-    font-size:18px;
+  .contact_info_container p,
+  .contact_info_container a {
+    font-size: 18px;
+    overflow-wrap: anywhere;
   }
-  
 }
-

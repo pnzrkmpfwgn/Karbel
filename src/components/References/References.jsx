@@ -1,23 +1,8 @@
+import Reveal from '../Reveal/Reveal';
 import classes from './References.module.css';
-import useOnScreen from '../../utils/useOnScreen';
-import {useSpring, animated, config} from 'react-spring';
 const References = () => {
-  const [ref, visible] = useOnScreen({rootMargin: '-100px'});
-  const animation = useSpring({
-    from: {opacity: 0.001, transform: 'translate3d(0,50px,0)'},
-    to: async (next) => {
-      if (visible) {
-        await next({opacity: 1, transform: 'translate3d(0,0px,0)'});
-      }
-    },
-    config: config.gentle,
-  });
   return (
-    <animated.div
-      ref={ref}
-      style={animation}
-      className={classes.references_container}
-    >
+    <Reveal className={classes.references_container}>
       <h3
         title='Referanslarımız'
         id='referanslarımız_başlığı'
@@ -41,7 +26,7 @@ const References = () => {
           alt='Referanslarımız'
         />{' '}
       </div>
-    </animated.div>
+    </Reveal>
   );
 };
 
